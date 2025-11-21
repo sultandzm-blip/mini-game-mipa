@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MIPA GAME — Super MIPA Adventure</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <div class="space-bg" id="spaceBg"></div>
+  <div id="app" class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">SUPER MIPA</div>
+      <div class="hdr-mid">
+        <h1>Super MIPA Adventure</h1>
+        <p class="tag">Belajar & Bermain — Matematika • Fisika • Kimia • Biologi • MIPA</p>
+      </div>
+     <div class="hdr-right" id="hdrRight">
+  <button id="exitAppBtn" class="btn danger">Exit 🚪</button>
+</div>
+
+        <!-- dynamic login status -->
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- LOGIN / ROLE SELECT -->
+      <section id="screen-login" class="screen active">
+        <div class="card login-card">
+          <h2>Pilih Role</h2>
+          <div class="role-row">
+            <button class="role-btn" id="btnRoleStudent">🎒 Siswa</button>
+            <button class="role-btn" id="btnRoleTeacher">👩‍🏫 Guru</button>
+          </div>
+
+          <div id="studentForm" class="form-group hidden">
+            <h3>Login Siswa</h3>
+            <label>Nama</label><input id="stu_name" placeholder="Nama lengkap...">
+            <label>Asal Sekolah</label><input id="stu_school" placeholder="Contoh: MTsN 3 Pasuruan">
+            <label>Kelas</label><input id="stu_class" placeholder="Contoh: 9A">
+            <div class="row">
+              <button id="stuLogin" class="btn primary">Masuk sebagai Siswa</button>
+              <button id="stuCancel" class="btn">Batal</button>
+            </div>
+          </div>
+
+          <div id="teacherForm" class="form-group hidden">
+            <h3>Login Guru</h3>
+            <label>Nama</label><input id="tea_name" placeholder="Nama guru...">
+            <label>Asal Sekolah</label><input id="tea_school" placeholder="Nama sekolah...">
+            <div class="row">
+              <button id="teaLogin" class="btn primary">Masuk sebagai Guru</button>
+              <button id="teaCancel" class="btn">Batal</button>
+            </div>
+          </div>
+
+          <p class="muted">Data disimpan sementara di perangkat (localStorage). Tidak perlu koneksi.</p>
+        </div>
+      </section>
+
+      <!-- STUDENT MAIN MENU -->
+      <section id="screen-student-menu" class="screen">
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <h2 id="stuWelcome">Halo, Siswa</h2>
+              <div class="muted" id="stuInfo">Sekolah • Kelas</div>
+            </div>
+            <div>
+              <div class="big-score">Skor: <span id="stuScore">0</span></div>
+              <button id="stuLogout" class="btn">Logout</button>
+            </div>
+          </div>
+
+          <hr>
+          <div class="menu-grid">
+            <div class="menu-card">
+              <h3>Play</h3>
+              <p>Pilih mode dan mulai permainan</p>
+              <button id="btnPlay" class="btn primary">Play</button>
+            </div>
+            <div class="menu-card">
+              <h3>Leaderboard</h3>
+              <p>Lihat peringkat antar siswa</p>
+              <button id="btnLeaderboard" class="btn">Leaderboard</button>
+            </div>
+            <div class="menu-card">
+              <h3>Profil</h3>
+              <p>Edit data siswa</p>
+              <button id="btnEditProfile" class="btn">Edit Profil</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENT PLAY / MODE SELECT -->
+      <section id="screen-play" class="screen">
+        <div class="card">
+          <div class="flex-between">
+            <h2>Pilih Mode Permainan</h2>
+            <div><button id="backToMenu" class="btn">Kembali</button></div>
+          </div>
+
+          <div class="mode-grid">
+            <div class="mode-card">
+              <h3>Kuis</h3>
+              <p>Pilih mata pelajaran & tingkat kesulitan</p>
+              <label>Mata Pelajaran</label>
+              <select id="quizSubject">
+                <option value="MIPA">MIPA (Campuran)</option>
+                <option value="MTK">Matematika</option>
+                <option value="Fisika">Fisika</option>
+                <option value="Kimia">Kimia</option>
+                <option value="Biologi">Biologi</option>
+              </select>
+              <label>Tingkat</label>
+              <select id="quizDifficulty">
+                <option value="easy">Mudah</option>
+                <option value="medium" selected>Sedang</option>
+                <option value="hard">Sulit</option>
+              </select>
+              <div class="row"><button id="startQuizBtn" class="btn primary">Mulai Kuis</button></div>
+            </div>
+
+            <div class="mode-card">
+              <h3>Penjodohan</h3>
+              <p>Drag jawaban ke soal. Pilih materi & tingkat</p>
+              <label>Mata Pelajaran</label>
+              <select id="matchSubject">
+                <option value="MIPA">MIPA</option>
+                <option value="MTK">Matematika</option>
+                <option value="Fisika">Fisika</option>
+                <option value="Kimia">Kimia</option>
+                <option value="Biologi">Biologi</option>
+              </select>
+              <label>Tingkat</label>
+              <select id="matchDifficulty">
+                <option value="easy">Mudah</option>
+                <option value="medium" selected>Sedang</option>
+                <option value="hard">Sulit</option>
+              </select>
+              <div class="row"><button id="startMatchBtn" class="btn primary">Mulai Penjodohan</button></div>
+            </div>
+
+            <div class="mode-card">
+              <h3>Cerdas Cermat</h3>
+              <p>Jawab sebanyak mungkin dalam waktu yang dipilih</p>
+              <label>Durasi</label>
+              <select id="speedTime">
+                <option value="30">30 detik</option>
+                <option value="60" selected>1 menit</option>
+                <option value="180">3 menit</option>
+              </select>
+              <label>Tingkat</label>
+              <select id="speedDifficulty">
+                <option value="easy">Mudah</option>
+                <option value="medium" selected>Sedang</option>
+                <option value="hard">Sulit</option>
+              </select>
+              <div class="row"><button id="startSpeedBtn" class="btn primary">Mulai Cerdas Cermat</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ PLAYSCREEN -->
+      <section id="screen-quiz-play" class="screen">
+        <div class="card">
+          <div class="flex-between">
+            <h2 id="quizHdr">Kuis</h2>
+            <div><button id="quizQuit" class="btn">Keluar</button></div>
+          </div>
+          <div id="quizArea" class="quiz-area">
+            <div id="quizQuestionBox" class="big-q">Soal akan tampil di sini</div>
+            <div id="quizChoicesBox" class="choices"></div>
+            <div class="controls">
+              <div id="quizProgress">Soal 0/0</div>
+              <div>Skor: <span id="sessionScore">0</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MATCH PLAYSCREEN -->
+      <section id="screen-match-play" class="screen">
+        <div class="card">
+          <div class="flex-between">
+            <h2>Penjodohan</h2>
+            <div><button id="matchQuit" class="btn">Keluar</button></div>
+          </div>
+
+          <div id="matchArea" class="match-play">
+            <div id="matchLeft" class="match-col"></div>
+            <div id="matchRight" class="match-col"></div>
+          </div>
+
+          <div class="controls">
+            <button id="checkMatchBtn" class="btn primary">Periksa</button>
+            <div>Skor: <span id="matchScore">0</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPEED PLAYSCREEN -->
+      <section id="screen-speed-play" class="screen">
+        <div class="card">
+          <div class="flex-between">
+            <h2>Cerdas Cermat</h2>
+            <div><button id="speedQuit" class="btn">Keluar</button></div>
+          </div>
+
+          <div class="speed-panel">
+            <div>Waktu tersisa: <span id="speedTimer">0</span>s</div>
+            <div id="speedQuestion" class="big-q">Soal</div>
+            <div class="row">
+              <input id="speedAnswerInput" placeholder="Jawaban...">
+              <button id="speedSubmitBtn" class="btn primary">Kirim</button>
+            </div>
+            <div>Skor: <span id="speedScore">0</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD SCREEN -->
+      <section id="screen-leaderboard" class="screen">
+        <div class="card">
+          <div class="flex-between">
+            <h2>Leaderboard</h2>
+            <div><button id="lbBack" class="btn">Kembali</button></div>
+          </div>
+          <ol id="leaderList" class="leader-list"></ol>
+        </div>
+      </section>
+
+      <!-- TEACHER DASHBOARD -->
+      <section id="screen-teacher" class="screen">
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <h2 id="teaWelcome">Halo, Guru</h2>
+              <div class="muted" id="teaInfo">Sekolah</div>
+            </div>
+            <div>
+              <button id="teaLogout" class="btn">Logout</button>
+            </div>
+          </div>
+
+          <hr>
+          <div class="teacher-grid">
+            <div class="teacher-card">
+              <h3>Buat Kelas</h3>
+              <input id="newClassName" placeholder="Nama kelas (contoh: 9A)">
+              <button id="createClassBtn" class="btn primary">Buat Kelas</button>
+              <ul id="classList" class="simple-list"></ul>
+            </div>
+
+            <div class="teacher-card">
+              <h3>Buat Soal</h3>
+              <label>Mata Pelajaran</label>
+              <select id="q_subject"><option>MTK</option><option>Fisika</option><option>Kimia</option><option>Biologi</option><option>MIPA</option></select>
+              <label>Tingkat</label>
+              <select id="q_level"><option value="easy">Mudah</option><option value="medium">Sedang</option><option value="hard">Sulit</option></select>
+              <label>Soal</label><textarea id="q_text" rows="2"></textarea>
+              <label>Pilihan (pisahkan dengan | )</label><input id="q_choices" placeholder="jawab1|jawab2|jawab3|jawab4">
+              <label>Jawaban benar (teks persis salah satu pilihan)</label><input id="q_answer" placeholder="jawaban benar...">
+              <label>Masukkan ke Kelas (opsional)</label>
+              <select id="q_class"><option value="">--tidak spesifik--</option></select>
+              <div class="row">
+                <button id="saveQuestionBtn" class="btn primary">Simpan Soal</button>
+                <button id="exportQuizBtn" class="btn">Buat Link</button>
+              </div>
+              <p class="muted">Link menyimpan kuis secara ter-enkode, bisa dibagikan.</p>
+            </div>
+
+            <div class="teacher-card">
+              <h3>Hasil & Ranking</h3>
+              <label>Pilih Kelas</label>
+              <select id="reportClass"><option value="">Semua</option></select>
+              <button id="refreshReport" class="btn">Muat Hasil</button>
+              <ol id="reportList" class="leader-list"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">Super MIPA Adventure — Buat belajar jadi menyenangkan 🎮✨</footer>
+  </div>
+
+  <!-- SCRIPT: App logic -->
+  <script>
+  /* ===============================
+     SUPER MIPA CLIENT-SIDE APP
+     - All data stored in localStorage under key "super_mipa_db"
+     - No backend required.
+     =============================== */
+
+  // --- Utilities ---
+  function $(sel){ return document.querySelector(sel) }
+  function $all(sel){ return Array.from(document.querySelectorAll(sel)) }
+  function saveDB(db){ localStorage.setItem('super_mipa_db', JSON.stringify(db)) }
+  function loadDB(){ return JSON.parse(localStorage.getItem('super_mipa_db') || '{}') }
+
+  // init DB structure
+  let DB = loadDB();
+  if(!DB.users) DB.users = { students: [], teachers: [] };
+  if(!DB.questions) DB.questions = []; // {id, subject, level, text, choices:[], answer, author, class}
+  if(!DB.classes) DB.classes = []; // {id, name, teacher}
+  if(!DB.results) DB.results = []; // {playerName, school, class, mode, subject, score, time, timestamp}
+  saveDB(DB);
+
+  // --- Initial sample questions (if none) ---
+  if(DB.questions.length === 0){
+    const sample = [
+      // MTK easy
+      {subject:'MTK', level:'easy', text:'Berapakah 7 × 8?', choices:['54','56','49','63'], answer:'56'},
+      {subject:'MTK', level:'easy', text:'Jika x+5=12, x = ?', choices:['7','6','8','5'], answer:'7'},
+      // Fisika easy
+      {subject:'Fisika', level:'easy', text:'Satuan gaya dalam SI adalah?', choices:['Joule','Newton','Watt','Pascal'], answer:'Newton'},
+      {subject:'Fisika', level:'medium', text:'Jika massa 2 kg dan a=3 m/s², gaya = ?', choices:['6','5','3','2'], answer:'6'},
+      // Kimia easy
+      {subject:'Kimia', level:'easy', text:'Rumus air adalah?', choices:['CO2','H2O','NaCl','O2'], answer:'H2O'},
+      // Biologi easy
+      {subject:'Biologi', level:'easy', text:'Fotosintesis terjadi pada bagian tumbuhan?', choices:['Daun','Akar','Batang','Bunga'], answer:'Daun'},
+      // MIPA mixed
+      {subject:'MIPA', level:'medium', text:'Partikel bermuatan negatif di atom adalah?', choices:['Proton','Neutron','Elektron','Positron'], answer:'Elektron'},
+      {subject:'MIPA', level:'hard', text:'Titik beku air pada Kelvin adalah?', choices:['0','273','100','373'], answer:'273'}
+    ];
+    DB.questions.push(...sample.map((q,i)=>({id:'q_samp_'+i, ...q, author:'system'})));
+    saveDB(DB);
+  }
+
+  /* ----------- UI elements ------------- */
+  const hdrRight = $('#hdrRight');
+
+  // screens
+  function showScreen(id){
+    $all('.screen').forEach(s=>s.classList.remove('active'));
+    const el = $('#screen-'+id);
+    if(el) el.classList.add('active');
+    else console.warn('screen not found', id);
+  }
+
+  // Role buttons
+  $('#btnRoleStudent').addEventListener('click', ()=> {
+    $('#studentForm').classList.remove('hidden');
+    $('#teacherForm').classList.add('hidden');
+  });
+  $('#btnRoleTeacher').addEventListener('click', ()=> {
+    $('#teacherForm').classList.remove('hidden');
+    $('#studentForm').classList.add('hidden');
+  });
+  $('#stuCancel').addEventListener('click', ()=> { $('#studentForm').classList.add('hidden') });
+  $('#teaCancel').addEventListener('click', ()=> { $('#teacherForm').classList.add('hidden') });
+
+  /* ------------- STUDENT LOGIN -------------- */
+  $('#stuLogin').addEventListener('click', ()=>{
+    const name = $('#stu_name').value.trim();
+    const school = $('#stu_school').value.trim();
+    const cls = $('#stu_class').value.trim();
+    if(!name || !school || !cls){ alert('Isi semua data siswa'); return; }
+    // store current session
+    sessionStorage.setItem('super_mipa_user', JSON.stringify({role:'student', name, school, class:cls}));
+    // update DB student list (no duplicates)
+    DB = loadDB();
+    if(!DB.users) DB.users = {students:[], teachers:[]};
+    const exists = DB.users.students.find(s => s.name === name && s.school===school && s.class===cls);
+    if(!exists) { DB.users.students.push({name, school, class:cls}); saveDB(DB); }
+    openStudentMenu();
+  });
+
+  function openStudentMenu(){
+    const usr = JSON.parse(sessionStorage.getItem('super_mipa_user') || '{}');
+    if(!usr || usr.role !== 'student'){ showScreen('login'); return; }
+    $('#stuWelcome').textContent = `Halo, ${usr.name}`;
+    $('#stuInfo').textContent = `${usr.school} • Kelas ${usr.class}`;
+    // compute student's total score from results
+    DB = loadDB();
+    const total = DB.results.filter(r => r.playerName===usr.name && r.school===usr.school && r.class===usr.class).reduce((s,r)=>s+r.score,0);
+    $('#stuScore').textContent = total;
+    showScreen('student-menu');
+    renderHdrLogged(usr.name, usr.role);
+  }
+
+  $('#stuLogout').addEventListener('click', ()=>{
+    sessionStorage.removeItem('super_mipa_user');
+    renderHdrLogged();
+    showScreen('login');
+  });
+
+  // Play button from menu
+  $('#btnPlay').addEventListener('click', ()=> showScreen('play'));
+
+  // Leaderboard list
+  $('#btnLeaderboard').addEventListener('click', ()=> {
+    loadLeaderboard();
+    showScreen('leaderboard');
+  });
+  $('#lbBack').addEventListener('click', ()=> showScreen('student-menu'));
+
+  // Edit profile
+  $('#btnEditProfile').addEventListener('click', ()=>{
+    const usr = JSON.parse(sessionStorage.getItem('super_mipa_user') || '{}');
+    if(!usr || usr.role !== 'student') return;
+    $('#stu_name').value = usr.name; $('#stu_school').value = usr.school; $('#stu_class').value = usr.class;
+    $('#studentForm').classList.remove('hidden');
+  });
+
+  // header for logged user
+  function renderHdrLogged(name, role){
+    if(!name){
+      hdrRight.innerHTML = '<button class="btn" id="toLoginBtn">Login</button>';
+      $('#toLoginBtn').addEventListener('click', ()=> showScreen('login'));
+      return;
+    }
+    hdrRight.innerHTML = `<div class="hdr-user">${role==='teacher'?'👩‍🏫':'🎒'} ${name} <button class="btn small" id="hdrLogoutBtn">Logout</button></div>`;
+    $('#hdrLogoutBtn').addEventListener('click', ()=>{
+      sessionStorage.removeItem('super_mipa_user');
+      renderHdrLogged();
+      showScreen('login');
+    });
+  }
+
+  // On load, if session exists, restore
+  const active = JSON.parse(sessionStorage.getItem('super_mipa_user') || 'null');
+  if(active){
+    if(active.role==='student') openStudentMenu();
+    else if(active.role==='teacher') openTeacher();
+  } else renderHdrLogged();
+
+  /* -------------- QUIZ MODE --------------- */
+  // Start quiz
+  $('#startQuizBtn').addEventListener('click', ()=> {
+    const subject = $('#quizSubject').value;
+    const level = $('#quizDifficulty').value;
+    startQuizSession({subject, level});
+  });
+
+  let quizSession = null;
+  function startQuizSession({subject, level}){
+    // select pool
+    DB = loadDB();
+    // if subject MIPA -> mixed: take from all subjects
+    const pool = DB.questions.filter(q => (subject==='MIPA' ? true : q.subject===subject) && q.level===level);
+    if(pool.length === 0){ alert('Soal tidak ditemukan untuk kombinasi ini.'); return; }
+    // pick up to 10 questions random
+    const Q = shuffle(pool).slice(0, Math.min(10, pool.length));
+    quizSession = {questions: Q, index: 0, score:0};
+    $('#sessionScore').textContent = '0';
+    $('#quizHdr').textContent = `${subject} — ${capitalize(level)}`;
+    showScreen('quiz-play');
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion(){
+    const s = quizSession;
+    if(!s) return;
+    if(s.index >= s.questions.length){
+      finishQuizSession();
+      return;
+    }
+    const q = s.questions[s.index];
+    $('#quizQuestionBox').textContent = q.text;
+    const box = $('#quizChoicesBox'); box.innerHTML = '';
+    const choices = shuffle(q.choices.slice());
+    choices.forEach(ch=>{
+      const b = document.createElement('button'); b.className='choice'; b.textContent = ch;
+      b.addEventListener('click', ()=> {
+        if(String(ch).trim() === String(q.answer).trim()){
+          s.score += 10;
+        }
+        s.index++; $('#sessionScore').textContent = s.score; renderQuizQuestion();
+      });
+      box.appendChild(b);
+    });
+    $('#quizProgress').textContent = `Soal ${s.index+1}/${s.questions.length}`;
+  }
+
+  $('#quizQuit').addEventListener('click', ()=> {
+    if(confirm('Keluar kuis? Skor tidak akan disimpan.')) { quizSession = null; showScreen('play'); }
+  });
+
+  function finishQuizSession(){
+    // save result to DB.results
+    const user = JSON.parse(sessionStorage.getItem('super_mipa_user') || '{}');
+    if(user && user.role==='student'){
+      DB = loadDB();
+      DB.results.push({playerName:user.name, school:user.school, class:user.class, mode:'quiz', subject: quizSession.questions[0]?.subject || 'MIPA', score: quizSession.score, time: 0, timestamp: Date.now()});
+      saveDB(DB);
+    }
+    alert('Kuis selesai! Skor: ' + quizSession.score);
+    quizSession = null;
+    openStudentMenu();
+  }
+
+  /* -------------- MATCH MODE --------------- */
+  $('#startMatchBtn').addEventListener('click', ()=> {
+    const subject = $('#matchSubject').value;
+    const level = $('#matchDifficulty').value;
+    startMatchSession({subject, level});
+  });
+
+  let matchSession = null;
+  function startMatchSession({subject, level}){
+    DB = loadDB();
+    const pool = DB.questions.filter(q=> (subject==='MIPA'?true:q.subject===subject) && q.level===level);
+    if(pool.length < 3){ alert('Soal kurang (butuh minimal 3 untuk mode penjodohan).'); return; }
+    const N = Math.min(5, pool.length); // 3-5 as requested
+    const qs = shuffle(pool).slice(0,N);
+    // build pairs: left = questions text, right = answers (shuffle)
+    matchSession = {pairs: qs.map(q=>({q:q.text, a:q.answer})), score:0};
+    // render
+    $('#matchLeft').innerHTML = ''; $('#matchRight').innerHTML = '';
+    matchSession.pairs.forEach((p,i)=>{
+      const left = document.createElement('div'); left.className='match-item'; left.draggable=true; left.id='m_q_'+i; left.textContent = p.q;
+      left.addEventListener('dragstart', e=> e.dataTransfer.setData('text/plain', left.id));
+      $('#matchLeft').appendChild(left);
+    });
+    const answers = shuffle(matchSession.pairs.map(p=>p.a));
+    answers.forEach((ans,i)=>{
+      const right = document.createElement('div'); right.className='match-drop'; right.id='m_a_'+i; right.textContent = ans;
+      right.addEventListener('dragover', e=> e.preventDefault());
+      right.addEventListener('drop', e=>{
+        const id = e.dataTransfer.getData('text/plain');
+        const dragged = document.getElementById(id);
+        if(!dragged) return;
+        // place a small tag
+        right.innerHTML = `<div class="placed">${dragged.textContent}</div><div class="ans">${ans}</div>`;
+        dragged.classList.add('placed'); dragged.draggable=false;
+      });
+      $('#matchRight').appendChild(right);
+    });
+    $('#matchScore').textContent = '0';
+    showScreen('match-play');
+  }
+
+  $('#checkMatchBtn').addEventListener('click', ()=>{
+    let correct = 0;
+    const rights = Array.from(document.querySelectorAll('.match-drop'));
+    rights.forEach(r=>{
+      const placed = r.querySelector('.placed');
+      const ans = r.querySelector('.ans') ? r.querySelector('.ans').textContent.trim() : r.textContent.trim();
+      if(placed){
+        // find the pair index from matchSession.pairs
+        const qText = placed.textContent.trim();
+        // find corresponding pair object
+        const pair = matchSession.pairs.find(p=>p.q.trim() === qText);
+        if(pair && String(pair.a).trim() === String(ans).trim()) correct++;
+      }
+    });
+    const points = correct * 8;
+    matchSession.score = points;
+    // save result
+    const user = JSON.parse(sessionStorage.getItem('super_mipa_user') || '{}');
+    if(user && user.role==='student'){
+      DB = loadDB();
+      DB.results.push({playerName:user.name, school:user.school, class:user.class, mode:'match', subject: $('#matchSubject').value, score: points, time:0, timestamp: Date.now()});
+      saveDB(DB);
+    }
+    $('#matchScore').textContent = points;
+    alert('Benar: '+correct + ' — Mendapat '+points+' poin');
+    openStudentMenu();
+  });
+
+  $('#matchQuit').addEventListener('click', ()=> { if(confirm('Keluar penjodohan?')) openStudentMenu(); });
+
+  /* -------------- SPEED MODE --------------- */
+  $('#startSpeedBtn').addEventListener('click', ()=> {
+    const seconds = Number($('#speedTime').value);
+    const level = $('#speedDifficulty').value;
+    startSpeedSession({seconds, level});
+  });
+
+  let speedSession = null, speedTimerInterval=null;
+  function startSpeedSession({seconds, level}){
+    DB = loadDB();
+    const pool = DB.questions.filter(q => q.level===level);
+    if(pool.length === 0){ alert('Soal tidak tersedia untuk tingkat ini'); return; }
+    speedSession = {pool, seconds, score:0};
+    $('#speedScore').textContent = '0';
+    $('#speedTimer').textContent = seconds;
+    showScreen('speed-play');
+    nextSpeedQuestion();
+    let t = seconds;
+    speedTimerInterval = setInterval(()=>{
+      t--; $('#speedTimer').textContent = t;
+      if(t<=0){ finishSpeedSession(); }
+    },1000);
+  }
+
+  function nextSpeedQuestion(){
+    const pool = speedSession.pool;
+    const q = pool[Math.floor(Math.random()*pool.length)];
+    // choose simple numeric question if possible, else ask text-match
+    $('#speedQuestion').textContent = q.text;
+    $('#speedAnswerInput').value = '';
+    $('#speedAnswerInput').focus();
+    speedSession.current = q;
+  }
+
+  $('#speedSubmitBtn').addEventListener('click', ()=>{
+    if(!speedSession || !speedSession.current) return;
+    const ans = $('#speedAnswerInput').value.trim();
+    if(ans === String(speedSession.current.answer).trim()){
+      // scoring based on level/time length (longer time -> smaller multiplier)
+      const base = (speedSession.current.level === 'easy')?5:(speedSession.current.level==='medium'?8:12);
+      speedSession.score += base;
+      $('#speedScore').textContent = speedSession.score;
+    }
+    nextSpeedQuestion();
+  });
+
+  function finishSpeedSession(){
+    clearInterval(speedTimerInterval);
+    // save result
+    const user = JSON.parse(sessionStorage.getItem('super_mipa_user') || '{}');
+    if(user && user.role==='student'){
+      DB = loadDB();
+      DB.results.push({playerName:user.name, school:user.school, class:user.class, mode:'speed', subject:'mixed', score: speedSession.score, time: speedSession.seconds, timestamp: Date.now()});
+      saveDB(DB);
+    }
+    alert('Waktu habis! Skor: '+speedSession.score);
+    speedSession = null; openStudentMenu();
+  }
+
+  $('#speedQuit').addEventListener('click', ()=> { if(confirm('Keluar cerdas cermat?')) { clearInterval(speedTimerInterval); openStudentMenu(); } });
+
+  /* -------------- LEADERBOARD -------------- */
+  function loadLeaderboard(){
+    DB = loadDB();
+    // aggregate scores per student
+    const agg = {};
+    DB.results.forEach(r => {
+      const key = `${r.playerName}||${r.school}||${r.class}`;
+      if(!agg[key]) agg[key] = {name:r.playerName, school:r.school, class:r.class, score:0};
+      agg[key].score += r.score;
+    });
+    const arr = Object.values(agg).sort((a,b)=>b.score - a.score);
+    const list = $('#leaderList'); list.innerHTML = '';
+    arr.forEach((it, i)=>{
+      const li = document.createElement('li'); li.innerHTML = `<strong>#${i+1} ${it.name}</strong> — ${it.school} • ${it.class} — <span class="score">${it.score} pts</span>`;
+      list.appendChild(li);
+    });
+  }
+
+  /* -------------- TEACHER FLOW --------------- */
+  $('#teaLogin').addEventListener('click', ()=>{
+    const name = $('#tea_name').value.trim();
+    const school = $('#tea_school').value.trim();
+    if(!name||!school){ alert('Isi data guru'); return; }
+    sessionStorage.setItem('super_mipa_user', JSON.stringify({role:'teacher', name, school}));
+    // add to DB
+    DB = loadDB();
+    if(!DB.users) DB.users = {students:[], teachers:[]};
+    const ex = DB.users.teachers.find(t => t.name===name && t.school===school);
+    if(!ex){ DB.users.teachers.push({name, school}); saveDB(DB); }
+    openTeacher();
+  });
+
+  function openTeacher(){
+    const usr = JSON.parse(sessionStorage.getItem('super_mipa_user') || '{}');
+    if(!usr||usr.role!=='teacher') return;
+    $('#teaWelcome').textContent = `Halo, ${usr.name}`;
+    $('#teaInfo').textContent = usr.school;
+    renderTeacherClasses();
+    renderTeacherClassOptions();
+    renderHdrLogged(usr.name, 'teacher');
+    showScreen('teacher');
+  }
+
+  $('#teaLogout').addEventListener('click', ()=>{
+    sessionStorage.removeItem('super_mipa_user');
+    renderHdrLogged();
+    showScreen('login');
+  });
+
+  // create class
+  $('#createClassBtn').addEventListener('click', ()=>{
+    const name = $('#newClassName').value.trim(); if(!name){ alert('Isi nama kelas'); return; }
+    DB = loadDB();
+    if(!DB.classes) DB.classes = [];
+    const id = 'cl_'+Date.now();
+    const teacher = JSON.parse(sessionStorage.getItem('super_mipa_user') || '{}').name;
+    DB.classes.push({id, name, teacher}); saveDB(DB); $('#newClassName').value = ''; renderTeacherClasses(); renderTeacherClassOptions();
+  });
+
+  function renderTeacherClasses(){
+    DB = loadDB();
+    const ul = $('#classList'); ul.innerHTML = '';
+    DB.classes.forEach(c=>{
+      const li = document.createElement('li'); li.textContent = `${c.name} — guru: ${c.teacher}`;
+      ul.appendChild(li);
+    });
+  }
+
+  function renderTeacherClassOptions(){
+    DB = loadDB();
+    const sel = $('#q_class'); sel.innerHTML = '<option value="">--tidak spesifik--</option>';
+    const rep = $('#reportClass'); rep.innerHTML = '<option value="">Semua</option>';
+    DB.classes.forEach(c => {
+      const o = document.createElement('option'); o.value=c.id; o.textContent=c.name; sel.appendChild(o);
+      const o2 = document.createElement('option'); o2.value=c.id; o2.textContent=c.name; rep.appendChild(o2);
+    });
+  }
+
+  // save question
+  $('#saveQuestionBtn').addEventListener('click', ()=>{
+    const subject = $('#q_subject').value;
+    const level = $('#q_level').value;
+    const text = $('#q_text').value.trim();
+    const choices = $('#q_choices').value.split('|').map(s=>s.trim()).filter(Boolean);
+    const answer = $('#q_answer').value.trim();
+    const clsId = $('#q_class').value || null;
+    if(!text || choices.length < 2 || !answer){ alert('Lengkapi soal & pilihan'); return; }
+    const id = 'q_'+Date.now();
+    const teacher = JSON.parse(sessionStorage.getItem('super_mipa_user')||'{}').name || 'guru';
+    DB = loadDB();
+    DB.questions.push({id, subject, level, text, choices, answer, author:teacher, class:clsId});
+    saveDB(DB);
+    alert('Soal tersimpan!');
+    // clear
+    $('#q_text').value=''; $('#q_choices').value=''; $('#q_answer').value='';
+  });
+
+  // export quiz (create shareable link)
+  $('#exportQuizBtn').addEventListener('click', ()=> {
+    // make a small quiz package from last N questions created by this teacher (or all)
+    DB = loadDB();
+    const teacher = JSON.parse(sessionStorage.getItem('super_mipa_user')||'{}').name;
+    const own = DB.questions.filter(q=> q.author===teacher);
+    if(own.length===0){ alert('Belum ada soal dari Anda.'); return; }
+    const pack = JSON.stringify(own);
+    // encode to base64
+    const b64 = btoa(encodeURIComponent(pack));
+    const link = location.href.split('#')[0].split('?')[0] + '?quiz=' + b64;
+    prompt('Copy link kuis ini dan bagikan ke siswa:', link);
+  });
+
+  // teacher report
+  $('#refreshReport').addEventListener('click', ()=> {
+    const cls = $('#reportClass').value;
+    DB = loadDB();
+    let results = DB.results.slice();
+    if(cls){
+      // find students in this class
+      const className = DB.classes.find(c=>c.id===cls)?.name;
+      if(className) results = results.filter(r=> r.class === className);
+    }
+    // aggregate per student
+    const agg = {};
+    results.forEach(r=>{
+      const k = `${r.playerName}||${r.school}||${r.class}`;
+      if(!agg[k]) agg[k] = {name:r.playerName, school:r.school, class:r.class, score:0};
+      agg[k].score += r.score;
+    });
+    const arr = Object.values(agg).sort((a,b)=>b.score - a.score);
+    const ol = $('#reportList'); ol.innerHTML = '';
+    arr.forEach((it,i)=> {
+      const li = document.createElement('li'); li.innerHTML = `<strong>#${i+1}</strong> ${it.name} — ${it.school} • ${it.class} — ${it.score} pts`;
+      ol.appendChild(li);
+    });
+  });
+
+  /* -------------- Helper & small UX -------------- */
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a; }
+  function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1) }
+
+  // decode query parameter (for shared quiz)
+  (function tryLoadSharedQuiz(){
+    const params = new URLSearchParams(location.search);
+    const q = params.get('quiz');
+    if(q){
+      try{
+        const json = decodeURIComponent(atob(q));
+        const arr = JSON.parse(json);
+        DB = loadDB();
+        // assign unique IDs and mark author = 'shared'
+        arr.forEach(it=>{
+          it.id = 'q_shared_'+Date.now() + Math.floor(Math.random()*9999);
+          it.author = it.author || 'shared';
+          DB.questions.push(it);
+        });
+        saveDB(DB);
+        alert('Kuiz dari link berhasil dimuat ke perangkat Anda!');
+      }catch(e){ console.error(e); }
+    }
+  })();
+
+  // small: when clicking Play from menu directly after login: show play
+  $('#btnPlay').addEventListener('click', ()=> showScreen('play'));
+
+  // expose start functions for keyboard quick test (optional)
+  window.debug = { DB };
+
+  </script>
+</body>
+</html>
